@@ -20,6 +20,7 @@ namespace HunterAllen.DevMenu
                 DevMenuEntryType.Toggle => SpawnToggle,
                 DevMenuEntryType.Slider => SpawnSlider,
                 DevMenuEntryType.Dropdown => SpawnDropdown,
+                DevMenuEntryType.InputField => SpawnInputField,
                 _ => null,
             };
 
@@ -43,7 +44,6 @@ namespace HunterAllen.DevMenu
 
             if (!entry.HasButton)
             {
-                // toggle.OnValueChange += OnValueChange;
                 toggle.OnValueChange += (value) => entry.OnClick?.Invoke();
             }
         }
@@ -59,7 +59,6 @@ namespace HunterAllen.DevMenu
 
             if (!entry.HasButton)
             {
-                // slider.OnValueChange += OnValueChange;
                 slider.OnValueChange += (value) => entry.OnClick?.Invoke();
             }
         }
@@ -73,8 +72,19 @@ namespace HunterAllen.DevMenu
 
             if (!entry.HasButton)
             {
-                // dropdown.OnValueChange += OnValueChange;
                 dropdown.OnValueChange += (value) => entry.OnClick?.Invoke();
+            }
+        }
+        void SpawnInputField(DevMenuEntry entry, DevMenuPrefabs prefabs)
+        {
+            var inputField = Instantiate(prefabs.InputField, _anchor);
+            inputField.SetValue(entry.InputFieldDefault);
+
+            entry.GetValue = () => inputField.InputField.text;
+
+            if (!entry.HasButton)
+            {
+                inputField.OnValueChange += (value) => entry.OnClick?.Invoke();
             }
         }
     }

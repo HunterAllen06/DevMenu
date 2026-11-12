@@ -16,6 +16,7 @@ namespace HunterAllen.DevMenu
         public float SliderDefault = 0f;
         public bool SliderWholeNumbers;
         public int DropdownDefault = 0;
+        public string InputFieldDefault = "";
         public float SliderMinValue = 0f;
         public float SliderMaxValue = 1f;
         public List<string> Options = null;
@@ -49,10 +50,11 @@ namespace HunterAllen.DevMenu
             Entry.HasButton = true;
             return buttonData;
         }
-        
-        public DevMenuEntryBuilder WithToggle()
+
+        public DevMenuEntryBuilder WithToggle(bool defaltValue = false)
         {
             Entry.Type = DevMenuEntryType.Toggle;
+            Entry.ToggleDefault = defaltValue;
             return this;
         }
         public DevMenuEntryBuilder WithSlider(float min, float max, bool wholeNumbers = false)
@@ -67,6 +69,12 @@ namespace HunterAllen.DevMenu
         {
             Entry.Type = DevMenuEntryType.Dropdown;
             Entry.Options = options;
+            return this;
+        }
+        public DevMenuEntryBuilder WithInputField(string defaultValue = "")
+        {
+            Entry.Type = DevMenuEntryType.InputField;
+            Entry.InputFieldDefault = defaultValue;
             return this;
         }
 
@@ -107,6 +115,12 @@ namespace HunterAllen.DevMenu
             _builder.Entry.Options = options;
             return this;
         }
+        public ButtonData<T> WithInputField(string defaultValue = "")
+        {
+            _builder.Entry.Type = DevMenuEntryType.InputField;
+            _builder.Entry.InputFieldDefault = defaultValue;
+            return this;
+        }
 
         public DevMenuEntryBuilder BuildButton()
         {
@@ -118,6 +132,7 @@ namespace HunterAllen.DevMenu
         LabelOnly,
         Toggle,
         Slider,
-        Dropdown
+        Dropdown,
+        InputField
     }
 }

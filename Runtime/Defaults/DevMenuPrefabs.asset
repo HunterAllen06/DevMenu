@@ -19,3 +19,5 @@ MonoBehaviour:
   Slider: {fileID: 4094587352572262354, guid: ddf17369991c3e44cbc1b838205d4e5d, type: 3}
   Dropdown: {fileID: -5620733678718705123, guid: fad3c801628dae34786210d43967a668,
     type: 3}
+  InputField: {fileID: -2422088846763508000, guid: 2c433acffb4a04b438de5348815287be,
+    type: 3}

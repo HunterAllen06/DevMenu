@@ -11,7 +11,6 @@ namespace HunterAllen.DevMenu
         [SerializeField] Button _button;
 
         public event Action OnClick;
-        // Func<bool>
 
         internal DevMenuButton Initialize(string label)
         {

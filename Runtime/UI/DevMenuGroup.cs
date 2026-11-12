@@ -18,6 +18,7 @@ namespace HunterAllen.DevMenu
         }
 
         public void Open() => _menu.EnterMenu();
+        public void Close() => _menu.ExitMenu();
 
         public void AddEntry(DevMenuEntryUI entry)
         {

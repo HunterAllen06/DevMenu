@@ -79,6 +79,8 @@ namespace HunterAllen.DevMenu
             var groupButton = Instantiate(_prefabs.Button, _groupButtonsAnchor);
             groupButton.Initialize(group).OnClick += () => groupComponent.Open();
 
+            groupComponent.Close();
+
             return groupComponent;
         }
     }

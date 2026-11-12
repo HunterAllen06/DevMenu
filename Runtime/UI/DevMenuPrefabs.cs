@@ -11,5 +11,6 @@ namespace HunterAllen.DevMenu
         public DevMenuToggle Toggle;
         public DevMenuSlider Slider;
         public DevMenuDropdown Dropdown;
+        public DevMenuInputField InputField;
     }
 }
