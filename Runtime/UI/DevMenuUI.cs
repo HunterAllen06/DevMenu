@@ -59,7 +59,11 @@ namespace HunterAllen.DevMenu
 
         public void RemoveEntry(string group, string label)
         {
-            if (_groups.TryGetValue(group, out var groupComponent) && groupComponent.Entries.TryGetValue(label, out var entry)) Destroy(entry.gameObject);
+            if (_groups.TryGetValue(group, out var groupComponent) && groupComponent.Entries.TryGetValue(label, out var entry))
+            {
+                Destroy(entry.gameObject);
+                groupComponent.Entries.Remove(label);
+            }
         }
 
         DevMenuGroup GetGroup(string group)
