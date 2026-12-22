@@ -10,6 +10,11 @@ namespace HunterAllen.DevMenu
         [SerializeField] TextMeshProUGUI _label;
         [SerializeField] Transform _anchor;
 
+        public DevMenuSlider Slider;
+        public DevMenuToggle Toggle;
+        public DevMenuDropdown Dropdown;
+        public DevMenuInputField InputField;
+
         internal DevMenuEntryUI Build(DevMenuEntry entry, DevMenuPrefabs prefabs)
         {
             Id = entry.Label;
@@ -37,54 +42,55 @@ namespace HunterAllen.DevMenu
 
         void SpawnToggle(DevMenuEntry entry, DevMenuPrefabs prefabs)
         {
-            var toggle = Instantiate(prefabs.Toggle, _anchor);
-            toggle.SetValue(entry.ToggleDefault);
+            Toggle = Instantiate(prefabs.Toggle, _anchor);
+            Toggle.SetValue(entry.ToggleDefault);
 
-            entry.GetValue = () => toggle.Toggle.isOn;
+            entry.GetValue = () => Toggle.Toggle.isOn;
 
             if (!entry.HasButton)
             {
-                toggle.OnValueChange += (value) => entry.OnClick?.Invoke();
+                Toggle.OnValueChange += (value) => entry.OnClick?.Invoke();
             }
         }
         void SpawnSlider(DevMenuEntry entry, DevMenuPrefabs prefabs)
         {
-            var slider = Instantiate(prefabs.Slider, _anchor);
-            slider.Slider.minValue = entry.SliderMinValue;
-            slider.Slider.maxValue = entry.SliderMaxValue;
-            slider.Slider.wholeNumbers = entry.SliderWholeNumbers;
-            slider.SetValue(entry.SliderDefault);
+            Slider = Instantiate(prefabs.Slider, _anchor);
+            Slider.Slider.minValue = entry.SliderMinValue;
+            Slider.Slider.maxValue = entry.SliderMaxValue;
+            Slider.Slider.wholeNumbers = entry.SliderWholeNumbers;
+            Slider.SetValue(entry.SliderDefault);
+            Slider.SetText();
 
-            entry.GetValue = () => slider.Slider.value;
+            entry.GetValue = () => Slider.Slider.value;
 
             if (!entry.HasButton)
             {
-                slider.OnValueChange += (value) => entry.OnClick?.Invoke();
+                Slider.OnValueChange += (value) => entry.OnClick?.Invoke();
             }
         }
         void SpawnDropdown(DevMenuEntry entry, DevMenuPrefabs prefabs)
         {
-            var dropdown = Instantiate(prefabs.Dropdown, _anchor);
-            dropdown.Dropdown.AddOptions(entry.Options);
-            dropdown.SetValue(entry.DropdownDefault);
+            Dropdown = Instantiate(prefabs.Dropdown, _anchor);
+            Dropdown.Dropdown.AddOptions(entry.Options);
+            Dropdown.SetValue(entry.DropdownDefault);
 
-            entry.GetValue = () => dropdown.Dropdown.value;
+            entry.GetValue = () => Dropdown.Dropdown.value;
 
             if (!entry.HasButton)
             {
-                dropdown.OnValueChange += (value) => entry.OnClick?.Invoke();
+                Dropdown.OnValueChange += (value) => entry.OnClick?.Invoke();
             }
         }
         void SpawnInputField(DevMenuEntry entry, DevMenuPrefabs prefabs)
         {
-            var inputField = Instantiate(prefabs.InputField, _anchor);
-            inputField.SetValue(entry.InputFieldDefault);
+            InputField = Instantiate(prefabs.InputField, _anchor);
+            InputField.SetValue(entry.InputFieldDefault);
 
-            entry.GetValue = () => inputField.InputField.text;
+            entry.GetValue = () => InputField.InputField.text;
 
             if (!entry.HasButton)
             {
-                inputField.OnValueChange += (value) => entry.OnClick?.Invoke();
+                InputField.OnValueChange += (value) => entry.OnClick?.Invoke();
             }
         }
     }

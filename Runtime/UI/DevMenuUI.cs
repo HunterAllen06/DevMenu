@@ -40,14 +40,15 @@ namespace HunterAllen.DevMenu
 
             return new DevMenuEntryBuilder() { Ui = this, Entry = new DevMenuEntry() { Group = group, Label = label } };
         }
-        public void SpawnEntry(DevMenuEntry entry)
+        public void SpawnEntry(DevMenuEntry entry) => SpawnEntryUI(entry);
+        public DevMenuEntryUI SpawnEntryUI(DevMenuEntry entry)
         {
             var group = GetGroup(entry.Group);
 
             if (group.Entries.ContainsKey(entry.Label))
             {
                 Debug.LogWarning($"Dev Menu group [{group}] already has an entry with the label [{entry.Label}]");
-                return;
+                return null;
             }
 
             if (_groupsAnchor.ActiveMenu == null) group.Open();
@@ -55,6 +56,7 @@ namespace HunterAllen.DevMenu
             var entryUi = Instantiate(_prefabs.Entry, group.transform);
             entryUi.Build(entry, _prefabs);
             group.AddEntry(entryUi);
+            return entryUi;
         }
 
         public void RemoveEntry(string group, string label)

@@ -57,12 +57,13 @@ namespace HunterAllen.DevMenu
             Entry.ToggleDefault = defaltValue;
             return this;
         }
-        public DevMenuEntryBuilder WithSlider(float min, float max, bool wholeNumbers = false)
+        public DevMenuEntryBuilder WithSlider(float min, float max, bool wholeNumbers = false, float defaltValue = 0f)
         {
             Entry.Type = DevMenuEntryType.Slider;
             Entry.SliderMinValue = min;
             Entry.SliderMaxValue = max;
             Entry.SliderWholeNumbers = wholeNumbers;
+            Entry.SliderDefault = defaltValue;
             return this;
         }
         public DevMenuEntryBuilder WithDropdown(List<string> options)
@@ -81,9 +82,9 @@ namespace HunterAllen.DevMenu
         /// <summary>
         /// Spawns the entry in the dev menu.
         /// </summary>
-        public void Build()
+        public DevMenuEntryUI Build()
         {
-            Ui.SpawnEntry(Entry);
+            return Ui.SpawnEntryUI(Entry);
         }
     }
     public class ButtonData<T>
@@ -101,12 +102,13 @@ namespace HunterAllen.DevMenu
             _builder.Entry.Type = DevMenuEntryType.Toggle;
             return this;
         }
-        public ButtonData<T> WithSlider(float min, float max, bool wholeNumbers = false)
+        public ButtonData<T> WithSlider(float min, float max, bool wholeNumbers = false, float defaltValue = 0f)
         {
             _builder.Entry.Type = DevMenuEntryType.Slider;
             _builder.Entry.SliderMinValue = min;
             _builder.Entry.SliderMaxValue = max;
             _builder.Entry.SliderWholeNumbers = wholeNumbers;
+            _builder.Entry.SliderDefault = defaltValue;
             return this;
         }
         public ButtonData<T> WithDropdown(List<string> options)
